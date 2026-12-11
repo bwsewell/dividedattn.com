@@ -5,7 +5,7 @@
   --bg: #fff;
   --muted: #6b6b6b;
   --rule: #ddd;
-  --font: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+  --font: Georgia, 'Times New Roman', Times, serif;
   --mono: ui-monospace, Menlo, Consolas, monospace;
 }
 
