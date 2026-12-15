@@ -157,6 +157,26 @@ a:hover {
   border-bottom: 1px solid var(--rule);
 }
 
+/* ── Head peeking up from the bottom right ── */
+.peek {
+  position: fixed;
+  right: 3rem;
+  bottom: 0;
+  height: 100px;
+  width: auto;
+  pointer-events: none;
+}
+
+/* When the window is too narrow for the column and the drawing side by side,
+   drop it to the end of the page instead so it never covers text. */
+@media (max-width: 760px) {
+  .peek {
+    position: static;
+    display: block;
+    margin: 0 1.25rem 0 auto;
+  }
+}
+
 @media (max-width: 600px) {
   .page {
     padding: 1.25rem 1.25rem 3rem;
