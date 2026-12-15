@@ -2,7 +2,6 @@
 layout: post
 title: "Why I'm Writing Again"
 date: 2026-03-12
-pinned: true
 ---
 
 The recent wave of technical bloggers starting their blogs again, or for the first time, has triggered this need for me to get back to the practice.
