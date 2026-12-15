@@ -157,28 +157,62 @@ a:hover {
   border-bottom: 1px solid var(--rule);
 }
 
-/* ── Head peeking up from the bottom right ── */
-.peek {
-  position: fixed;
-  right: 3rem;
-  bottom: 0;
-  height: 100px;
-  width: auto;
-  pointer-events: none;
-}
-
-/* When the window is too narrow for the column and the drawing side by side,
-   drop it to the end of the page instead so it never covers text. */
-@media (max-width: 760px) {
-  .peek {
-    position: static;
-    display: block;
-    margin: 0 1.25rem 0 auto;
-  }
-}
-
 @media (max-width: 600px) {
   .page {
     padding: 1.25rem 1.25rem 3rem;
+  }
+}
+
+/* ── Head peeking up from the bottom ── */
+
+/* Wide windows: centred in the empty space to the right of the column. */
+.peek {
+  position: fixed;
+  bottom: 0;
+  left: 32rem;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.peek-figure {
+  position: relative;
+}
+
+.peek-figure img {
+  display: block;
+  height: 100px;
+  width: auto;
+}
+
+.peek-note {
+  position: absolute;
+  left: 100%;
+  bottom: 1.4rem;
+  width: 8.5rem;
+  margin-left: 0.6rem;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* Narrow windows: pinned along the bottom, with a fade to the page colour
+   behind it so the text slips out of sight as it scrolls underneath. */
+@media (max-width: 960px) {
+  .peek {
+    left: 0;
+    justify-content: flex-end;
+    padding: 2.5rem 1.25rem 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--bg) 2.5rem);
+  }
+
+  .peek-figure {
+    margin-right: 9.1rem;
+  }
+
+  .page {
+    padding-bottom: 10rem;
   }
 }
